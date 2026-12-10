@@ -1,454 +1,490 @@
-/* ==========================================================================
-   Atomi Solutions: site interactions
-   - Particle field (canvas, cursor gravity and click resonance)
-   - Scroll progress, sticky header state, active nav highlighting
-   - Scroll reveal
-   - Interactive walkthrough tabs
-   ========================================================================== */
+/* Atomi marketing site interactions
+   - Mobile menu
+   - WhatsApp link wiring (set data-whatsapp-number on #whatsapp-fab)
+   - Receipt modal
+   - Pricing toggle
+   - Demo form (mailto/WhatsApp fallback, no backend required)
+*/
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var WA_PLACEHOLDER = "WHATSAPP_NUMBER";
 
-  /* ------------------------------------------------------------------------
-     Particle field
-     Shapes gather in one spot, gravitate toward the cursor, and resonate
-     with clicks. No glows, no gradients, just solid brand-coloured shapes.
-     ------------------------------------------------------------------------ */
-  (function particleField() {
-    var canvas = document.getElementById("particle-field");
-    if (!canvas || !canvas.getContext) return;
+  function getWhatsAppNumber() {
+    var fab = document.getElementById("whatsapp-fab");
+    var num = fab && fab.getAttribute("data-whatsapp-number");
+    if (!num) return "";
+    num = String(num).replace(/[^\d]/g, "");
+    if (!num || num === WA_PLACEHOLDER || num.indexOf("WHATSAPP") !== -1) return "";
+    return num;
+  }
 
-    var ctx = canvas.getContext("2d");
-    var w = 0, h = 0, dpr = 1;
-    var shapes = ["circle", "triangle", "square"];
-    var colors = ["#2dd4bf", "#38bdf8", "#34d399", "#f59e3c", "#7dd3fc"];
-    var particles = [];
-    var pulses = [];
-    var anchor = { x: 0, y: 0 };
-    var target = { x: 0, y: 0 };
-    var pointerActive = false;
+  function waUrl(message) {
+    var num = getWhatsAppNumber();
+    var text = message ? "?text=" + encodeURIComponent(message) : "";
+    if (!num) return "";
+    return "https://wa.me/" + num + text;
+  }
 
-    function setAnchor() {
-      anchor.x = w * (w < 700 ? 0.5 : 0.72);
-      anchor.y = h * (w < 700 ? 0.28 : 0.34);
-      if (!pointerActive) {
-        target.x = anchor.x;
-        target.y = anchor.y;
+  function wireWhatsAppLinks() {
+    var num = getWhatsAppNumber();
+    var fab = document.getElementById("whatsapp-fab");
+    var textLink = document.getElementById("whatsapp-text-link");
+    var defaultMsg = "Hi Atomi, I'd like to learn more about the POS for my business.";
+
+    function setLink(el, context) {
+      if (!el) return;
+      var msg = defaultMsg;
+      if (context) msg = "Hi Atomi, I'd like to learn more about Atomi POS. (" + context + ")";
+      var url = waUrl(msg);
+      if (url) {
+        el.setAttribute("href", url);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      } else {
+        // No number configured: keep as in-page contact link.
+        if (el.id === "whatsapp-fab") {
+          el.setAttribute("href", "#demo");
+          el.setAttribute("aria-label", "Book a demo (WhatsApp number not configured)");
+          el.setAttribute("title", "Book a demo");
+        }
       }
     }
 
+    setLink(fab, "Website enquiry");
+    setLink(textLink, "Demo request");
+
+    // Any element with data-wa-context
+    var contextLinks = document.querySelectorAll("[data-wa-context]");
+    Array.prototype.forEach.call(contextLinks, function (el) {
+      if (el.id === "whatsapp-fab" || el.id === "whatsapp-text-link") return;
+      var ctx = el.getAttribute("data-wa-context") || "Website enquiry";
+      var url = waUrl("Hi Atomi, I'd like to learn more about Atomi POS. (" + ctx + ")");
+      if (url) {
+        el.setAttribute("href", url);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      } else {
+        el.setAttribute("href", "#demo");
+      }
+    });
+  }
+
+  /* Mobile menu */
+  (function mobileMenu() {
+    var toggle = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!toggle || !menu) return;
+
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.hidden = !open;
+    }
+
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      setOpen(!open);
+    });
+
+    menu.addEventListener("click", function (e) {
+      var link = e.target.closest("a");
+      if (link) setOpen(false);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setOpen(false);
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 760) setOpen(false);
+    });
+  })();
+
+  /* Receipt modal */
+  (function receiptModal() {
+    var openBtn = document.getElementById("receipt-open");
+    var modal = document.getElementById("receipt-modal");
+    var closeBtn = document.getElementById("receipt-close");
+    var closeBtn2 = document.getElementById("receipt-close-2");
+    var backdrop = document.getElementById("receipt-backdrop");
+    if (!openBtn || !modal) return;
+
+    var lastFocus = null;
+
+    function open() {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      (closeBtn || modal).focus();
+    }
+    function close() {
+      modal.hidden = true;
+      modal.setAttribute("aria-hidden", "true");
+      modal.removeAttribute("open-print");
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    openBtn.addEventListener("click", open);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    if (closeBtn2) closeBtn2.addEventListener("click", close);
+    if (backdrop) backdrop.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) {
+      if (!modal.hidden && e.key === "Escape") close();
+    });
+
+    // For print styling hook
+    window.addEventListener("beforeprint", function () {
+      if (!modal.hidden) modal.setAttribute("open-print", "");
+    });
+    window.addEventListener("afterprint", function () {
+      modal.removeAttribute("open-print");
+    });
+  })();
+
+  /* Pricing toggle */
+  (function pricingToggle() {
+    var options = document.querySelectorAll(".billing-option[data-billing]");
+    var valueEl = document.querySelector("[data-monthly][data-yearly].price-value");
+    var periodEl = document.querySelector("[data-monthly][data-yearly].price-period");
+    if (!options.length || !valueEl || !periodEl) return;
+
+    function setBilling(mode) {
+      Array.prototype.forEach.call(options, function (btn) {
+        var active = btn.getAttribute("data-billing") === mode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-checked", active ? "true" : "false");
+      });
+      valueEl.textContent = valueEl.getAttribute("data-" + mode);
+      periodEl.textContent = periodEl.getAttribute("data-" + mode);
+    }
+
+    Array.prototype.forEach.call(options, function (btn) {
+      btn.addEventListener("click", function () {
+        setBilling(btn.getAttribute("data-billing"));
+      });
+    });
+  })();
+
+  /* Demo form */
+  (function demoForm() {
+    var form = document.getElementById("demo-form");
+    var errorEl = document.getElementById("form-error");
+    var success = document.getElementById("form-success");
+    var successText = document.getElementById("form-success-text");
+    var resetBtn = document.getElementById("form-reset");
+    if (!form) return;
+
+    function showError(msg) {
+      if (errorEl) errorEl.textContent = msg || "";
+    }
+
+    function value(name) {
+      var el = form.elements[name];
+      return el ? String(el.value || "").trim() : "";
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      showError("");
+
+      // Honeypot
+      if (value("company_website")) {
+        form.hidden = true;
+        if (success) success.hidden = false;
+        return;
+      }
+
+      var name = value("name");
+      var business = value("business");
+      var type = value("business_type");
+      var country = value("country");
+      var phone = value("phone");
+      var email = value("email");
+      var preferred = value("preferred_contact");
+
+      if (!name || !business || !type || !country) {
+        showError("Please fill in your name, business, business type and country.");
+        return;
+      }
+      if (!phone && !email) {
+        showError("Please add a phone number or email address so we can reach you.");
+        return;
+      }
+
+      var subject = "Atomi demo request — " + business;
+      var body = [
+        "Name: " + name,
+        "Business: " + business,
+        "Business type: " + type,
+        "Country: " + country,
+        "Phone: " + (phone || "-"),
+        "Email: " + (email || "-"),
+        "Preferred contact: " + (preferred || "-"),
+        "",
+        "Sent from atomisolutions.com demo form"
+      ].join("\n");
+
+      var waNum = getWhatsAppNumber();
+      var mailto = "mailto:atomisolutionssupport@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var wa = waUrl(body);
+
+      var opened = false;
+      if (preferred === "WhatsApp" && wa) {
+        window.open(wa, "_blank", "noopener");
+        opened = true;
+      } else if (preferred === "Email" || !wa) {
+        window.location.href = mailto;
+        opened = true;
+      } else if (wa) {
+        window.open(wa, "_blank", "noopener");
+        opened = true;
+      } else {
+        window.location.href = mailto;
+        opened = true;
+      }
+
+      form.hidden = true;
+      if (success) {
+        success.hidden = false;
+        if (successText) {
+          if (waNum) {
+            successText.textContent = "Your enquiry is ready. We opened your chosen contact channel with the details prefilled. If it didn't open, email atomisolutionssupport@gmail.com or use the WhatsApp button.";
+          } else {
+            successText.textContent = "Your enquiry is ready in your email app. If it didn't open, email atomisolutionssupport@gmail.com directly.";
+          }
+        }
+        success.focus();
+      }
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        form.reset();
+        showError("");
+        form.hidden = false;
+        if (success) success.hidden = true;
+      });
+    }
+  })();
+
+  wireWhatsAppLinks();
+})();
+
+  /* Cookie consent (GDPR-style). No analytics are loaded before consent. */
+  (function cookieConsent() {
+    var KEY = "atomi_cookie_consent_v1";
+    try {
+      if (localStorage.getItem(KEY)) return;
+    } catch (e) { /* ignore */ }
+
+    var banner = document.createElement("div");
+    banner.className = "cookie-banner";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-label", "Cookie consent");
+    banner.innerHTML =
+      '<p>We use essential storage for this site to work. Analytics cookies, if enabled, load only after you accept. See our <a class="text-link" href="' +
+      (location.pathname.indexOf('/trades/') !== -1 ? '../privacy.html' : 'privacy.html') +
+      '" data-draft="Privacy Policy draft — coming soon">Privacy Policy</a>.</p>' +
+      '<div class="cookie-actions">' +
+      '<button class="btn btn-secondary btn-sm" type="button" id="cookie-reject">Essential only</button>' +
+      '<button class="btn btn-primary btn-sm" type="button" id="cookie-accept">Accept analytics</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+
+    function set(val) {
+      try { localStorage.setItem(KEY, val); } catch (e) {}
+      banner.remove();
+      if (val === "accepted") {
+        // Place analytics loader here (only after consent).
+        // Example: load GA4/Plausible script dynamically.
+      }
+    }
+    banner.querySelector("#cookie-accept").addEventListener("click", function () { set("accepted"); });
+    banner.querySelector("#cookie-reject").addEventListener("click", function () { set("essential"); });
+  })();
+
+  /* Theme toggle */
+  (function themeToggle() {
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    function current() {
+      return document.documentElement.getAttribute("data-theme") || "light";
+    }
+    function apply(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      var dark = theme === "dark";
+      btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      btn.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+      try { localStorage.setItem("atomi-theme", theme); } catch (e) {}
+    }
+    apply(current());
+    btn.addEventListener("click", function () {
+      apply(current() === "dark" ? "light" : "dark");
+    });
+  })();
+
+  /* Draft links: prevent navigation and show notice */
+  (function draftLinks() {
+    var toast = document.createElement("div");
+    toast.className = "draft-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+    var timer;
+    function show(msg) {
+      toast.textContent = msg || "This page is a draft and will be available soon.";
+      toast.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove("show"); }, 2400);
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-draft]");
+      if (!a) return;
+      e.preventDefault();
+      show(a.getAttribute("data-draft"));
+    });
+  })();
+
+  /* Antigravity particle background (subtle, gravitates toward cursor) */
+  (function antigravity() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    var canvas = document.createElement("canvas");
+    canvas.id = "ag-field";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(canvas, document.body.firstChild);
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var w = 0, h = 0, dpr = 1, particles = [];
+    var mouse = { x: -9999, y: -9999, active: false };
+    var max = 72;
+
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = document.documentElement.clientWidth || window.innerWidth;
+      w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      setAnchor();
-      seed();
     }
 
-    function makeParticle(initial) {
-      var p = {};
-      reset(p, initial);
-      return p;
+    function rand(min, maxv) { return Math.random() * (maxv - min) + min; }
+
+    function make() {
+      return {
+        x: rand(0, w),
+        y: rand(0, h),
+        vx: rand(-0.25, 0.25),
+        vy: rand(-0.25, 0.25),
+        r: rand(1.2, 2.8),
+        base: rand(0.18, 0.42)
+      };
     }
 
-    function reset(p, initial) {
-      var spread = Math.max(18, Math.min(w, h) * 0.14);
-      var angle = Math.random() * Math.PI * 2;
-      var radius = Math.sqrt(Math.random()) * spread;
-      p.x = target.x + Math.cos(angle) * radius;
-      p.y = target.y + Math.sin(angle) * radius;
-      p.vx = 0;
-      p.vy = 0;
-      p.size = 5 + Math.random() * 11;
-      p.shape = shapes[(Math.random() * shapes.length) | 0];
-      p.color = colors[(Math.random() * colors.length) | 0];
-      p.alpha = 0.12 + Math.random() * 0.18;
-      p.orbit = 8 + Math.random() * 42;
-      p.orbitAngle = Math.random() * Math.PI * 2;
-      p.orbitSpeed =
-        (0.004 + Math.random() * 0.01) * (Math.random() < 0.5 ? -1 : 1);
-      p.gravity = 0.008 + Math.random() * 0.012;
-      p.rot = Math.random() * Math.PI * 2;
-      p.rotSpeed = (Math.random() - 0.5) * 0.02;
-      p.resonance = 0;
-    }
-
-    function seed() {
-      var count = Math.max(24, Math.min(72, Math.round((w * h) / 22000)));
+    function init() {
+      resize();
       particles = [];
-      pulses = [];
-      for (var i = 0; i < count; i++) particles.push(makeParticle(true));
+      var count = Math.min(max, Math.floor((w * h) / 18000));
+      for (var i = 0; i < count; i++) particles.push(make());
     }
 
-    function addPulse(x, y) {
-      pulses.push({ x: x, y: y, age: 0 });
-      if (pulses.length > 5) pulses.shift();
+    function step() {
+      ctx.clearRect(0, 0, w, h);
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var dot = dark ? "160,220,205" : "15,143,122";
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        // gentle drift
+        p.vx += rand(-0.01, 0.01);
+        p.vy += rand(-0.01, 0.01);
+
+        // gravitate toward cursor
+        if (mouse.active) {
+          var dx = mouse.x - p.x;
+          var dy = mouse.y - p.y;
+          var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          var pull = Math.min(0.22, 60 / (dist * dist + 120)); // antigravity pull
+          p.vx += dx / dist * pull;
+          p.vy += dy / dist * pull;
+          // slight orbital swirl
+          p.vx += -dy / dist * pull * 0.12;
+          p.vy += dx / dist * pull * 0.12;
+        }
+
+        // damping
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+
+        // speed cap (higher to allow click blast, damping brings it back)
+        var speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+        var cap = 10;
+        if (speed > cap) { p.vx = p.vx / speed * cap; p.vy = p.vy / speed * cap; }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // wrap
+        if (p.x < -20) p.x = w + 20;
+        if (p.x > w + 20) p.x = -20;
+        if (p.y < -20) p.y = h + 20;
+        if (p.y > h + 20) p.y = -20;
+
+        // draw
+        var alpha = p.base;
+        if (mouse.active) {
+          var dx2 = mouse.x - p.x, dy2 = mouse.y - p.y;
+          var d2 = Math.sqrt(dx2*dx2 + dy2*dy2);
+          if (d2 < 180) alpha = Math.min(0.75, p.base + (180 - d2) / 420);
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + dot + "," + alpha.toFixed(3) + ")";
+        ctx.fill();
+      }
+      requestAnimationFrame(step);
     }
 
-    function update(p) {
-      p.orbitAngle += p.orbitSpeed;
-      var desiredX = target.x + Math.cos(p.orbitAngle) * p.orbit;
-      var desiredY = target.y + Math.sin(p.orbitAngle) * p.orbit;
-      p.vx += (desiredX - p.x) * p.gravity;
-      p.vy += (desiredY - p.y) * p.gravity;
-
-      for (var i = 0; i < pulses.length; i++) {
-        var pulse = pulses[i];
-        var wave = pulse.age * 15;
-        var dx = p.x - pulse.x;
-        var dy = p.y - pulse.y;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        var gap = Math.abs(dist - wave);
-        if (gap < 26 && dist > 0.001) {
-          var strength = (1 - gap / 26) * 1.6;
-          p.vx += (dx / dist) * strength;
-          p.vy += (dy / dist) * strength;
-          if (strength > p.resonance) p.resonance = strength;
+    function blast(x, y) {
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        var dx = p.x - x;
+        var dy = p.y - y;
+        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        var force = Math.max(0, (260 - dist)) / 260;
+        if (force > 0) {
+          var power = force * rand(8, 14);
+          p.vx += (dx / dist) * power;
+          p.vy += (dy / dist) * power;
+        } else {
+          // small nudge for distant particles
+          p.vx += rand(-0.4, 0.4);
+          p.vy += rand(-0.4, 0.4);
         }
       }
-
-      p.vx *= 0.9;
-      p.vy *= 0.9;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.rot += p.rotSpeed;
-      p.resonance *= 0.94;
     }
-
-    function draw(p) {
-      var s = p.size * (1 + p.resonance * 0.65);
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.globalAlpha = Math.min(0.7, p.alpha + p.resonance * 0.28);
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      if (p.shape === "circle") {
-        ctx.arc(0, 0, s / 2, 0, Math.PI * 2);
-      } else if (p.shape === "triangle") {
-        ctx.moveTo(0, -s / 2);
-        ctx.lineTo(s / 2, s / 2);
-        ctx.lineTo(-s / 2, s / 2);
-        ctx.closePath();
-      } else {
-        ctx.rect(-s / 2, -s / 2, s, s);
-      }
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawPulses() {
-      for (var i = 0; i < pulses.length; i++) {
-        var pulse = pulses[i];
-        var alpha = 0.2 - pulse.age * 0.0035;
-        if (alpha <= 0) continue;
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = "#2dd4bf";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(pulse.x, pulse.y, pulse.age * 15, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = pulses.length - 1; i >= 0; i--) {
-        pulses[i].age += 1;
-        if (pulses[i].age > 58) pulses.splice(i, 1);
-      }
-      for (var j = 0; j < particles.length; j++) {
-        update(particles[j]);
-        draw(particles[j]);
-      }
-      drawPulses();
-      window.requestAnimationFrame(frame);
-    }
-
-    function renderOnce() {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < particles.length; i++) draw(particles[i]);
-    }
-
-    function moveTarget(x, y) {
-      target.x = x;
-      target.y = y;
-      pointerActive = true;
-    }
-
-    function releaseTarget() {
-      pointerActive = false;
-      target.x = anchor.x;
-      target.y = anchor.y;
-    }
-
-    window.addEventListener("resize", function () {
-      resize();
-      if (reduceMotion) renderOnce();
-    });
 
     window.addEventListener("mousemove", function (e) {
-      moveTarget(e.clientX, e.clientY);
+      mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
     });
-    document.addEventListener("mouseleave", releaseTarget);
-    window.addEventListener("touchmove", function (e) {
-      if (e.touches && e.touches[0]) {
-        moveTarget(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    }, { passive: true });
-    window.addEventListener("touchend", releaseTarget);
+    window.addEventListener("mouseleave", function () { mouse.active = false; });
     window.addEventListener("click", function (e) {
-      if (!reduceMotion) addPulse(e.clientX, e.clientY);
+      blast(e.clientX, e.clientY);
     });
+    window.addEventListener("touchmove", function (e) {
+      if (e.touches && e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; mouse.active = true; }
+    }, { passive: true });
+    window.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches[0]) { blast(e.touches[0].clientX, e.touches[0].clientY); }
+    }, { passive: true });
+    window.addEventListener("touchend", function () { mouse.active = false; });
+    window.addEventListener("resize", function () { resize(); });
 
-    resize();
-    if (reduceMotion) renderOnce();
-    else window.requestAnimationFrame(frame);
+    init();
+    requestAnimationFrame(step);
   })();
-
-  /* ------------------------------------------------------------------------
-     Scroll reveal
-     ------------------------------------------------------------------------ */
-  (function scrollReveal() {
-    var items = document.querySelectorAll("[data-reveal]");
-    if (!items.length) return;
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      Array.prototype.forEach.call(items, function (el) {
-        el.classList.add("is-visible");
-      });
-      return;
-    }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
-
-    // Fallback for browsers/edge cases where the observer callback is missed:
-    // reveal anything currently inside the viewport on scroll.
-    function revealInView() {
-      Array.prototype.forEach.call(items, function (el) {
-        if (el.classList.contains("is-visible")) return;
-        var box = el.getBoundingClientRect();
-        if (box.top < window.innerHeight - 40 && box.bottom > 0) {
-          el.classList.add("is-visible");
-          observer.unobserve(el);
-        }
-      });
-    }
-
-    window.addEventListener("scroll", revealInView, { passive: true });
-    Array.prototype.forEach.call(items, function (el) { observer.observe(el); });
-    revealInView();
-  })();
-
-  /* ------------------------------------------------------------------------
-     Scroll chrome: progress bar, sticky header, active nav link
-     ------------------------------------------------------------------------ */
-  (function scrollChrome() {
-    var header = document.querySelector(".site-header");
-    var bar = document.getElementById("scroll-progress");
-    var links = Array.prototype.slice.call(
-      document.querySelectorAll(".nav-links a[href^='#']")
-    );
-    if (!header && !bar && !links.length) return;
-
-    var sections = links.map(function (link) {
-      var id = link.getAttribute("href").slice(1);
-      return { link: link, id: id, el: document.getElementById(id) };
-    }).filter(function (item) { return !!item.el; });
-
-    var ticking = false;
-
-    function update() {
-      var doc = document.documentElement;
-      var y = window.pageYOffset || doc.scrollTop || 0;
-      var max = Math.max(1, doc.scrollHeight - window.innerHeight);
-
-      if (bar) {
-        var pct = Math.min(100, Math.max(0, (y / max) * 100));
-        bar.style.width = pct.toFixed(2) + "%";
-      }
-      if (header) header.classList.toggle("is-scrolled", y > 8);
-
-      if (sections.length) {
-        sections.forEach(function (item) {
-          item.top = item.el.getBoundingClientRect().top + y;
-        });
-        sections.sort(function (a, b) { return a.top - b.top; });
-
-        var headerHeight = header ? header.offsetHeight : 0;
-        var marker = y + headerHeight + Math.min(160, window.innerHeight * 0.25);
-        var current = "";
-        sections.forEach(function (item) {
-          if (item.top <= marker) current = item.id;
-        });
-        if (y + window.innerHeight >= doc.scrollHeight - 2) {
-          current = sections[sections.length - 1].id;
-        }
-
-        links.forEach(function (link) {
-          var active = link.getAttribute("href") === "#" + current;
-          link.classList.toggle("is-current", active);
-          if (active) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      }
-
-      ticking = false;
-    }
-
-    function schedule() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(update);
-    }
-
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("load", schedule);
-    update();
-  })();
-
-  /* ------------------------------------------------------------------------
-     Walkthrough tabs
-     ------------------------------------------------------------------------ */
-  (function walkthrough() {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll(".step"));
-    if (!tabs.length) return;
-
-    var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
-    var caption = document.getElementById("stage-caption");
-    var captions = [
-      "Set up once. The till adapts to your trade.",
-      "Add products with prices, SKUs and barcodes.",
-      "Tap or scan items, then split the tender between methods.",
-      "Native STK push. The sale stays pending until Safaricom confirms the exact amount.",
-      "Close the shift, count the cash, and see every branch in one report."
-    ];
-
-    function activate(index) {
-      tabs.forEach(function (tab, i) {
-        var active = i === index;
-        tab.classList.toggle("is-active", active);
-        tab.setAttribute("aria-selected", active ? "true" : "false");
-        tab.tabIndex = active ? 0 : -1;
-      });
-      screens.forEach(function (screen, i) {
-        var active = i === index;
-        screen.classList.toggle("is-active", active);
-        screen.hidden = !active;
-      });
-      if (caption && captions[index]) caption.textContent = captions[index];
-    }
-
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { activate(i); });
-      tab.addEventListener("keydown", function (e) {
-        var next = null;
-        if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (i + 1) % tabs.length;
-        else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === "Home") next = 0;
-        else if (e.key === "End") next = tabs.length - 1;
-        if (next !== null) {
-          e.preventDefault();
-          activate(next);
-          tabs[next].focus();
-        }
-      });
-    });
-  })();
-
-  /* ------------------------------------------------------------------------
-     Digital receipt viewer
-     ------------------------------------------------------------------------ */
-  (function receiptViewer() {
-    var modal = document.getElementById("receipt-modal");
-    var open = document.getElementById("receipt-open");
-    var close = document.getElementById("receipt-close");
-    var close2 = document.getElementById("receipt-close-2");
-    var backdrop = document.getElementById("receipt-backdrop");
-    if (!modal || !open) return;
-
-    var lastFocused = null;
-
-    function show() {
-      lastFocused = document.activeElement;
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
-      if (close) close.focus();
-    }
-
-    function hide() {
-      modal.hidden = true;
-      document.body.style.overflow = "";
-      if (lastFocused && lastFocused.focus) lastFocused.focus();
-    }
-
-    open.addEventListener("click", show);
-    if (close) close.addEventListener("click", hide);
-    if (close2) close2.addEventListener("click", hide);
-    if (backdrop) backdrop.addEventListener("click", hide);
-    document.addEventListener("keydown", function (e) {
-      if (!modal.hidden && e.key === "Escape") hide();
-    });
-  })();
-
-  /* ------------------------------------------------------------------------
-     Mobile menu: collapse after choosing a link
-     ------------------------------------------------------------------------ */
-  (function mobileMenu() {
-    var menu = document.querySelector(".mobile-menu");
-    if (!menu) return;
-    Array.prototype.forEach.call(menu.querySelectorAll("a"), function (link) {
-      link.addEventListener("click", function () { menu.open = false; });
-    });
-  })();
-
-  /* ------------------------------------------------------------------------
-     Trade orbit: reflect the focused trade in the nucleus
-     ------------------------------------------------------------------------ */
-  (function tradeOrbit() {
-    var title = document.querySelector(".nucleus-title");
-    var detail = document.querySelector(".nucleus-detail");
-    var nodes = Array.prototype.slice.call(document.querySelectorAll(".electron"));
-    if (!title || !detail || !nodes.length) return;
-
-    var defaultTitle = title.textContent;
-    var defaultDetail = detail.textContent;
-
-    nodes.forEach(function (node) {
-      var name = node.querySelector("b");
-      var description = node.querySelector("small");
-
-      function activate() {
-        title.textContent = name ? name.textContent.trim() : defaultTitle;
-        detail.textContent = description ? description.textContent.trim() : defaultDetail;
-      }
-
-      function reset() {
-        title.textContent = defaultTitle;
-        detail.textContent = defaultDetail;
-      }
-
-      node.addEventListener("mouseenter", activate);
-      node.addEventListener("mouseleave", reset);
-      node.addEventListener("focusin", activate);
-      node.addEventListener("focusout", reset);
-    });
-  })();
-})();
