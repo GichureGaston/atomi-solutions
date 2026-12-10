@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://YOUR_DOMAIN with the real canonical domain before publishing. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR_DOMAIN/</loc></url>
+  <url><loc>https://YOUR_DOMAIN/ke.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/ng.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/za.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/tz.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/ug.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/trades/retail.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/trades/restaurant.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/trades/pharmacy.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/trades/mechanic.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/trades/clothing.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/trades/laundry.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/trades/butchery.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/trades/services.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/privacy.html</loc></url>
+  <url><loc>https://YOUR_DOMAIN/terms.html</loc></url>
+</urlset>

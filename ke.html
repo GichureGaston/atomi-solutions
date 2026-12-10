@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atomi — Offline-first POS for small businesses</title>
+  <meta name="description" content="Atomi is an offline-first POS for small businesses. Keep selling when the internet drops, take M-Pesa, cash and card, and issue compliant receipts where supported. Runs on the Android phone you already own.">
+  <meta name="theme-color" content="#0f8f7a">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Atomi — The till that keeps selling when the internet drops">
+  <meta property="og:description" content="Offline-first POS for small businesses. Keep selling when the internet drops. Runs on the Android phone you already own.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/screens/checkout-items.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261210">
+  <script>
+    (function(){try{var t=localStorage.getItem('atomi-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Atomi Solutions",
+        "url": "https://YOUR_DOMAIN/",
+        "email": "atomisolutionssupport@gmail.com",
+        "logo": "https://YOUR_DOMAIN/assets/logo.svg"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Atomi POS",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Android",
+        "description": "Offline-first point of sale for small businesses. Mobile money and tax-compliance features available in supported markets.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "KES",
+          "lowPrice": "1500",
+          "highPrice": "2500",
+          "offerCount": "2"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type":"Question","name":"Does Atomi work without internet?","acceptedAnswer":{"@type":"Answer","text":"Yes for cash and card sales. Every sale is saved on the device first and synced in the background when a connection is available. M-Pesa sales need a connection because a sale only completes once Safaricom confirms it."}},
+          {"@type":"Question","name":"How does M-Pesa work with Atomi?","acceptedAnswer":{"@type":"Answer","text":"Atomi sends a real STK push to the customer's phone (Paybill or Buy Goods/Till). The customer enters their PIN, and the sale only completes once Safaricom confirms the exact amount."}},
+          {"@type":"Question","name":"Is Atomi eTIMS compliant?","acceptedAnswer":{"@type":"Answer","text":"For Kenya, yes. Every completed sale is cleared with KRA eTIMS, and the clearance number and QR code appear on the receipt. eTIMS support is Kenya-specific."}},
+          {"@type":"Question","name":"What happens when my trial ends?","acceptedAnswer":{"@type":"Answer","text":"You get a 14-day free trial. After the grace period, your workspace becomes read-only until you subscribe. Your records are never hidden or deleted."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- WhatsApp floating button: replace data-whatsapp-number with your real number (E.164, no +) -->
+  <a class="whatsapp-fab" id="whatsapp-fab" data-whatsapp-number="254735053574" href="#contact" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.14-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52ZM12.02 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.64.95.97-3.55-.24-.37a9.86 9.86 0 0 1-1.51-5.24c0-5.46 4.45-9.9 9.92-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.9-9.99 9.9Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+  <header class="site-header" id="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Atomi home">
+        <img src="assets/logo.svg" alt="" class="brand-mark" width="36" height="36">
+        <span class="brand-name">atomi</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#benefits">Why Atomi</a>
+        <a href="#trades">Trades</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="#contact" data-wa-context="General enquiry">WhatsApp us</a>
+        <a class="btn btn-primary btn-sm" href="#demo">Book a demo</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap mobile-menu-inner">
+        <a href="#benefits">Why Atomi</a>
+        <a href="#trades">Trades</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="mobile-menu-cta">WhatsApp us</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Offline-first POS for small businesses</p>
+          <h1>The till that keeps selling when the internet drops.</h1>
+          <p class="lede">Atomi runs on the Android phone or tablet you already own, so you can take cash, card and mobile money payments, track stock and staff, and keep serving customers even when the network is shaky. <span class="lede-note">Mobile money confirmations happen when you're back online.</span></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">
+              Book a demo
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="#contact" data-wa-context="General enquiry">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="btn-icon"><path fill="currentColor" d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.14-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52ZM12.02 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.64.95.97-3.55-.24-.37a9.86 9.86 0 0 1-1.51-5.24c0-5.46 4.45-9.9 9.92-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.9-9.99 9.9Z"/></svg>
+              WhatsApp us
+            </a>
+          </div>
+          <ul class="hero-points" aria-label="Key points">
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Cash &amp; card work offline</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Real M-Pesa STK push</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>KRA eTIMS on every sale</span></li>
+          </ul>
+          <p class="hero-meta">Now in pilot with select businesses.</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="device-card">
+            <div class="device-label"><span class="live-dot" aria-hidden="true"></span>Atomi POS · sell screen</div>
+            <div class="phone-frame">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <img class="phone-screen" src="assets/screens/checkout-items.png" alt="Atomi sell screen showing items in the cart and payment options" width="1170" height="2532" fetchpriority="high" decoding="async">
+            </div>
+            <div class="float-note float-note-a" aria-hidden="true">
+              <span class="float-icon good">✓</span>
+              <span><b>Sale saved locally</b><small>Syncs when you're back online</small></span>
+            </div>
+            <div class="float-note float-note-b" aria-hidden="true">
+              <span class="float-icon mpesa">M</span>
+              <span><b>M-Pesa confirmed</b><small>Exact amount matched</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap trust-strip" aria-label="Key capabilities">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 11h6M9 14h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Mobile money payments</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Tax-compliant receipts</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h3l2 7 4-14 2 7h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Offline-first selling</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h7v10H4zM13 7h7v10h-7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10h0M16 10h0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Multi-branch ready</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="benefits">
+      <div class="wrap">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Why Atomi</p>
+            <h2>Built for how small businesses actually trade.</h2>
+          </div>
+          <p class="section-lede">Most POS systems assume fast internet, one kind of shop, and extra hardware. Atomi starts from your reality: the network can drop, payments need to be confirmed, and every sale needs to be accounted for.</p>
+        </div>
+
+        <div class="benefit-grid">
+          <article class="card benefit-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 7v5l3 2M17 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Keeps selling when the internet drops</h3>
+            <p>Every sale is saved on the device first, then synced in the background. Cash and card sales work without internet. M-Pesa confirms when you're back online.</p>
+          </article>
+
+          <article class="card benefit-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 17h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>M-Pesa, done properly</h3>
+            <p>Send a real STK push to the customer's phone. A sale only completes once Safaricom confirms the exact amount, so you don't have to guess.</p>
+          </article>
+
+          <article class="card benefit-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>KRA eTIMS built in</h3>
+            <p>Every completed sale is cleared with KRA eTIMS. The clearance number and QR code land on the receipt, and credit notes handle voids and refunds.</p>
+          </article>
+
+          <article class="card benefit-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h7v10H4zM13 7h7v10h-7z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10h.01M16 10h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>One account, every branch</h3>
+            <p>Run unlimited branches, tills and staff under one business account. See per-branch and consolidated reports, with live X reports and Z close.</p>
+          </article>
+
+          <article class="card benefit-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Know who rang up what</h3>
+            <p>Give each person the right role — owner, manager, supervisor or cashier. The staff name appears on every order, receipt and shift report, with an audit trail.</p>
+          </article>
+
+          <article class="card benefit-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 17h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M18 8h2M18 12h2M18 16h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Runs on hardware you own</h3>
+            <p>Your Android phone or tablet is the till. A spare phone can become a wireless barcode scanner via QR pairing. Print 80mm PDF receipts when you need them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trades">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">One product, every trade</p>
+          <h2>Pick your trade. The till adapts.</h2>
+          <p class="section-lede">Set your business type at signup and Atomi switches on the right workflow, labels and reports. One account, not eight different products.</p>
+        </div>
+
+        <div class="trade-grid">
+          <a class="card trade-card" href="trades/retail.html">
+            <img class="trade-photo" src="assets/trades/retail.jpg" alt="A retail counter with products on shelves" loading="lazy" decoding="async">
+            <div class="trade-body">
+              <p class="trade-kicker">Retail</p>
+              <h3>Sell fast, track stock</h3>
+              <p>Barcode scanning, quick checkout, stock counts and low-stock visibility for shops and kiosks.</p>
+              <span class="card-link">See retail POS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card trade-card" href="trades/restaurant.html">
+            <img class="trade-photo" src="assets/trades/restaurant.jpg" alt="A restaurant table service setting" loading="lazy" decoding="async">
+            <div class="trade-body">
+              <p class="trade-kicker">Restaurant</p>
+              <h3>Tables, orders, kitchen</h3>
+              <p>Table service, order tickets and a kitchen display so front-of-house and kitchen stay in sync.</p>
+              <span class="card-link">See restaurant POS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card trade-card" href="trades/pharmacy.html">
+            <img class="trade-photo" src="assets/trades/pharmacy.jpg" alt="Pharmacy shelves with medicine products" loading="lazy" decoding="async">
+            <div class="trade-body">
+              <p class="trade-kicker">Pharmacy</p>
+              <h3>Batches and expiry, handled</h3>
+              <p>Track batch numbers and expiry dates so you sell the right stock and catch expiring items early.</p>
+              <span class="card-link">See pharmacy POS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card trade-card" href="trades/mechanic.html">
+            <img class="trade-photo" src="assets/trades/mechanic.jpg" alt="A mechanic workshop" loading="lazy" decoding="async">
+            <div class="trade-body">
+              <p class="trade-kicker">Mechanic</p>
+              <h3>Job cards from start to paid</h3>
+              <p>Create job cards, track parts and labour, and take payment when the work is done.</p>
+              <span class="card-link">See mechanic POS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card trade-card" href="trades/clothing.html">
+            <img class="trade-photo" src="assets/trades/clothing.jpg" alt="Clothing on racks in a shop" loading="lazy" decoding="async">
+            <div class="trade-body">
+              <p class="trade-kicker">Clothing</p>
+              <h3>Size and colour, without the mess</h3>
+              <p>Sell by size × colour variants and keep stock accurate across every option.</p>
+              <span class="card-link">See clothing POS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card trade-card" href="trades/laundry.html">
+            <img class="trade-photo" src="assets/trades/laundry.jpg" alt="Laundry items ready for pickup" loading="lazy" decoding="async">
+            <div class="trade-body">
+              <p class="trade-kicker">Laundry</p>
+              <h3>Tickets you can track</h3>
+              <p>Log drop-offs, track each ticket on a board, and know what's ready for pickup.</p>
+              <span class="card-link">See laundry POS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card trade-card" href="trades/butchery.html">
+            <img class="trade-photo" src="assets/trades/butchery.jpg" alt="Fresh cuts at a butchery counter" loading="lazy" decoding="async">
+            <div class="trade-body">
+              <p class="trade-kicker">Butchery</p>
+              <h3>Sell by weight, stay fresh</h3>
+              <p>Sell by the kilogram, track batches and expiry, and keep fast-moving stock under control.</p>
+              <span class="card-link">See butchery POS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card trade-card" href="trades/services.html">
+            <div class="trade-photo trade-photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 7V3m8 4V3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m9 14 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="trade-body">
+              <p class="trade-kicker">Services</p>
+              <h3>Appointments, booked and tracked</h3>
+              <p>Schedule appointments and keep customers informed with appointment email notices.</p>
+              <span class="card-link">See services POS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+        </div>
+        <p class="section-note">Also a fit for other counter businesses. <a class="text-link" href="#demo">Talk to us about your trade.</a></p>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2>A day with Atomi.</h2>
+          </div>
+          <p class="section-lede">From setup to closing the till, the basics are straightforward. No server room, no special hardware.</p>
+        </div>
+
+        <div class="steps-grid">
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Set up your business</h3>
+                <p>Create your account, add branches, and pick your trade. You're ready in minutes.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Load your stock</h3>
+                <p>Add products, prices, barcodes, and batches or variants where your trade needs them.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <h3>Sell</h3>
+                <p>Ring up a sale, take cash, card, M-Pesa or a split tender. The sale is saved on the device first.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <div>
+                <h3>Look after customers</h3>
+                <p>Send the right M-Pesa prompt, print or share a PDF receipt, and issue credit notes when you need to.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">5</span>
+              <div>
+                <h3>Track and close the day</h3>
+                <p>Check a live X report mid-shift, then close with a Z report showing counted cash and variance.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="steps-visual">
+            <figure class="screenshot-card">
+              <img src="assets/screens/stock-list.png" alt="Atomi stock list screen showing products and prices" loading="lazy" decoding="async">
+              <figcaption>Stock, prices and products — right on your phone.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mpesa">
+      <div class="wrap split-grid">
+        <div>
+          <p class="eyebrow">M-Pesa, done properly</p>
+          <h2>Confirmed payments. Not guesswork.</h2>
+          <p class="section-lede">Atomi sends a real STK push to your customer's phone (Paybill or Buy Goods/Till). The sale stays pending until Safaricom confirms the exact amount — so your records match what actually got paid.</p>
+          <ul class="check-list">
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Real STK push.</strong> The customer approves on their own phone.</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Exact-amount confirmation.</strong> A sale only completes when the confirmed amount matches.</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Automatic reconciliation.</strong> Missed callbacks are checked so payments don't slip through.</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>KES 1 self-check.</strong> Run a small shortcode test before going live.</span></li>
+          </ul>
+          <p class="inline-note"><strong>Good to know:</strong> cash and card sales work without internet. M-Pesa needs a connection because the sale only completes once Safaricom confirms it.</p>
+        </div>
+        <div class="visual-stack">
+          <figure class="screenshot-card">
+            <img src="assets/screens/payments-compliance.png" alt="Atomi payments screen showing M-Pesa and compliance details" loading="lazy" decoding="async">
+            <figcaption>Payments and compliance, in one place.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="control">
+      <div class="wrap split-grid split-grid-reverse">
+        <div>
+          <p class="eyebrow">Know who rang up what</p>
+          <h2>Every sale has a name on it.</h2>
+          <p class="section-lede">Give your team the right access and see what's happening across the business — without guessing.</p>
+          <ul class="check-list">
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Roles that fit your team.</strong> Owner, manager, supervisor, cashier, waiter or technician.</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>A clear trail.</strong> Staff name on every order, receipt and shift report, plus an audit trail for payments, credentials and staff changes.</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>X and Z reports.</strong> Check a live X report mid-shift, then close with counted cash and variance.</span></li>
+          </ul>
+        </div>
+        <div class="visual-stack">
+          <figure class="screenshot-card">
+            <img src="assets/screens/reports.png" alt="Atomi reports screen showing sales and performance summaries" loading="lazy" decoding="async">
+            <figcaption>Reports you can act on, per branch or across the business.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hardware">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Runs on hardware you own</p>
+          <h2>No special till required.</h2>
+          <p class="section-lede">Start with the Android phone or tablet you already have. Add a spare phone as a scanner when you're ready.</p>
+        </div>
+        <div class="hardware-grid">
+          <article class="card hardware-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 17h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Your phone is the till</h3>
+            <p>Atomi runs on an Android phone or tablet. No proprietary register, no server room.</p>
+          </article>
+          <article class="card hardware-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h6v10H4zM14 7h6v10h-6z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 12h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>A spare phone becomes a scanner</h3>
+            <p>Pair a second phone as a wireless barcode scanner using a QR code. No extra scanner to buy.</p>
+          </article>
+          <article class="card hardware-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 3h10v4H7zM7 17h10v4H7z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 7h12a1 1 0 0 1 1 1v8H5V8a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <h3>Printable 80mm receipts</h3>
+            <p>Print a clean 80mm PDF receipt, or share it digitally. Every receipt carries the eTIMS clearance number and QR.</p>
+          </article>
+        </div>
+
+        <div class="receipt-showcase">
+          <div class="receipt-showcase-copy">
+            <h3>A receipt your customer can trust</h3>
+            <p>Itemised totals, payment split, M-Pesa reference and KRA eTIMS clearance — all in one place.</p>
+            <button class="btn btn-secondary" id="receipt-open" type="button">View sample receipt</button>
+          </div>
+          <div class="receipt-preview" aria-hidden="true">
+            <div class="receipt-paper receipt-paper-mini">
+              <div class="rp-brand">
+                <span class="rp-mark">a</span>
+                <span><b>atomi</b><small>SAMPLE BUSINESS</small></span>
+              </div>
+              <div class="rp-title"><b>Receipt</b><span>#0042</span></div>
+              <div class="rp-meta">19 Nov 2026 · 12:41 PM<br>Main branch</div>
+              <div class="rp-lines">
+                <span>Uji flour 1kg <i>x2</i></span><b>240.00</b>
+                <span>Cooking oil <i>x1</i></span><b>210.00</b>
+                <span>Sugar 1kg <i>x1</i></span><b>110.00</b>
+              </div>
+              <div class="rp-total"><span>Total</span><b>KES 560.00</b></div>
+              <div class="rp-paid">M-Pesa 360.00 · Cash 200.00</div>
+              <div class="rp-compliance-mini">
+                <span class="rp-qr" aria-hidden="true"></span>
+                <span><b>eTIMS cleared</b><small>KRA-XXXXXX</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="receipt-modal" id="receipt-modal" hidden aria-hidden="true">
+      <div class="receipt-backdrop" id="receipt-backdrop"></div>
+      <div class="receipt-dialog" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+        <div class="receipt-dialog-head">
+          <div>
+            <p class="eyebrow">Sample receipt</p>
+            <h3 id="receipt-modal-title">Receipt #0042</h3>
+          </div>
+          <button class="receipt-close" id="receipt-close" type="button" aria-label="Close receipt">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="receipt-dialog-body">
+          <div class="receipt-paper receipt-paper-full">
+            <div class="rp-brand">
+              <span class="rp-mark">a</span>
+              <span><b>atomi</b><small>SAMPLE BUSINESS</small></span>
+            </div>
+            <div class="rp-title"><b>Receipt</b><span>#0042</span></div>
+            <div class="rp-meta">19 Nov 2026 · 12:41 PM<br>Main branch · Cashier: Jane</div>
+            <table class="rp-table">
+              <thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Uji flour 1kg</td><td>2</td><td>240.00</td></tr>
+                <tr><td>Cooking oil</td><td>1</td><td>210.00</td></tr>
+                <tr><td>Sugar 1kg</td><td>1</td><td>110.00</td></tr>
+              </tbody>
+            </table>
+            <div class="rp-totals">
+              <div><span>Subtotal</span><b>560.00</b></div>
+              <div><span>VAT (included)</span><b>0.00</b></div>
+              <div class="rp-grand"><span>Total</span><b>KES 560.00</b></div>
+            </div>
+            <div class="rp-payments">
+              <div><b>Payments</b></div>
+              <div><span>M-Pesa · SXXXXXXXXX</span><b>360.00</b></div>
+              <div><span>Cash</span><b>200.00</b></div>
+            </div>
+            <div class="rp-compliance">
+              <div class="rp-qr" aria-hidden="true"></div>
+              <div><b>eTIMS cleared</b><small>Clearance number: KRA-XXXXXX<br>QR code on receipt</small></div>
+            </div>
+            <p class="rp-sample-note">Sample receipt for illustration only.</p>
+            <div class="rp-foot">Thank you for shopping with us</div>
+          </div>
+        </div>
+        <div class="receipt-actions">
+          <button class="btn btn-ghost" id="receipt-close-2" type="button">Close</button>
+          <button class="btn btn-primary" type="button" onclick="window.print()">Print / save as PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section-soft" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Simple pricing</p>
+          <h2>One price for the whole business.</h2>
+          <p class="section-lede">Unlimited branches, tills and staff. No per-device surprises.</p>
+        </div>
+
+        <div class="billing-toggle" role="radiogroup" aria-label="Billing period">
+          <button class="billing-option is-active" type="button" role="radio" aria-checked="true" data-billing="monthly">Monthly</button>
+          <button class="billing-option" type="button" role="radio" aria-checked="false" data-billing="yearly">Yearly <span class="billing-save">Save KES 5,000</span></button>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="card price-card">
+            <p class="price-tier">Free trial</p>
+            <div class="price-amount">
+              <span class="price-currency">KES</span>
+              <span class="price-value">0</span>
+              <span class="price-period">/ 14 days</span>
+            </div>
+            <p class="price-desc">Try Atomi with your team before you commit.</p>
+            <ul class="price-list">
+              <li>Full product access</li>
+              <li>Unlimited branches &amp; staff</li>
+              <li>M-Pesa, cash &amp; card sales</li>
+              <li>eTIMS receipts (Kenya)</li>
+            </ul>
+            <a class="btn btn-secondary btn-block" href="#demo">Start free trial</a>
+          </article>
+
+          <article class="card price-card price-card-featured">
+            <div class="price-badge">Pilot price</div>
+            <p class="price-tier">Pilot</p>
+            <div class="price-amount">
+              <span class="price-currency">KES</span>
+              <span class="price-value">1,500</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <p class="price-desc">For businesses joining the pilot rollout now.</p>
+            <ul class="price-list">
+              <li>Everything in the trial</li>
+              <li>Unlimited branches &amp; staff</li>
+              <li>Pilot onboarding support</li>
+              <li>Lock in the pilot rate while you’re on it</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#demo">Join the pilot</a>
+          </article>
+
+          <article class="card price-card" id="standard-price-card">
+            <p class="price-tier">Standard</p>
+            <div class="price-amount">
+              <span class="price-currency">KES</span>
+              <span class="price-value" data-monthly="2,500" data-yearly="25,000">2,500</span>
+              <span class="price-period" data-monthly="/ month" data-yearly="/ year">/ month</span>
+            </div>
+            <p class="price-desc">The regular price after the pilot period.</p>
+            <ul class="price-list">
+              <li>Everything in Pilot</li>
+              <li>Unlimited branches &amp; staff</li>
+              <li>Ongoing product updates</li>
+              <li>Priority support <span class="muted">(details confirmed at onboarding)</span></li>
+            </ul>
+            <a class="btn btn-secondary btn-block" href="#demo">Book a demo</a>
+          </article>
+        </div>
+
+        <div class="pricing-notes">
+          <p><strong>No hidden pricing.</strong> Kenya prices are VAT-inclusive. Prices for other countries are VAT-exclusive.</p>
+          <p><strong>If a subscription lapses:</strong> after the grace period your workspace becomes read-only. Your records are never hidden or deleted.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pilot">
+      <div class="wrap pilot-card">
+        <div>
+          <p class="eyebrow">Pilot programme</p>
+          <h2>Now in pilot with select businesses.</h2>
+          <p class="section-lede">We’re rolling Atomi out carefully with select businesses. Join the pilot to get hands-on onboarding, shape the product with real feedback, and lock in the pilot price.</p>
+        </div>
+        <div class="pilot-points">
+          <div class="pilot-point"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Hands-on setup and onboarding</span></div>
+          <div class="pilot-point"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Direct line to the team building Atomi</span></div>
+          <div class="pilot-point"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Pilot pricing while you’re on the pilot</span></div>
+          <a class="btn btn-primary" href="#demo">Join the pilot</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does Atomi work without internet?</summary>
+            <div class="faq-answer"><p>Yes for cash and card sales. Every sale is saved on the device first and synced in the background when a connection is available. M-Pesa sales need a connection because a sale only completes once Safaricom confirms it.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How does M-Pesa work with Atomi?</summary>
+            <div class="faq-answer"><p>Atomi sends a real STK push to the customer’s phone (Paybill or Buy Goods/Till). The customer enters their PIN, and the sale only completes once Safaricom confirms the exact amount. You can run a KES 1 shortcode self-check before going live.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is Atomi eTIMS compliant?</summary>
+            <div class="faq-answer"><p>For Kenya, yes. Every completed sale is cleared with KRA eTIMS, and the clearance number and QR code appear on the receipt. Voids and refunds issue matching credit notes. eTIMS support is Kenya-specific.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What hardware do I need?</summary>
+            <div class="faq-answer"><p>An Android phone or tablet is enough to run the till. You can pair a spare phone as a wireless barcode scanner using a QR code. If you print receipts, Atomi supports printable 80mm PDF receipts.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How is my data kept safe?</summary>
+            <div class="faq-answer"><p>Sales are saved locally first and synced with idempotent retries to avoid duplicate sales. Staff access is role-based, and key actions like payments, credential changes and staff changes are recorded in an audit trail. Your records are never deleted if a subscription lapses.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I switch my business type later?</summary>
+            <div class="faq-answer"><p>You choose your trade at signup so Atomi can turn on the right workflow. If you need to change it, contact us and we’ll help you make the switch safely.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What happens when my trial ends?</summary>
+            <div class="faq-answer"><p>You get a 14-day free trial. After the grace period, your workspace becomes read-only until you subscribe. Your records are never hidden or deleted.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I get started?</summary>
+            <div class="faq-answer"><p>Book a demo or message us on WhatsApp. We’ll confirm your trade, set up your account, and help you run a test sale before you go live.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-cta" id="demo">
+      <div class="wrap final-cta-grid">
+        <div>
+          <p class="eyebrow">Book a demo</p>
+          <h2>See Atomi working for your business.</h2>
+          <p class="section-lede">Tell us what you sell and where. We’ll show you the right setup and help you get started.</p>
+          <div class="contact-points">
+            <div class="contact-point">
+              <span class="contact-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
+              <div><strong>WhatsApp or call</strong><p><a class="text-link" id="whatsapp-text-link" href="#contact" data-wa-context="Demo request">Chat on WhatsApp</a> <span class="muted">(+254 735 053574)</span></p></div>
+            </div>
+            <div class="contact-point">
+              <span class="contact-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m22 7-9.4 6.5a1 1 0 0 1-1.2 0L2 7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
+              <div><strong>Email</strong><p><a class="text-link" href="mailto:atomisolutionssupport@gmail.com">atomisolutionssupport@gmail.com</a></p></div>
+            </div>
+            <div class="contact-point">
+              <span class="contact-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <div><strong>Support</strong><p class="muted">Email: <a class="text-link" href="mailto:atomisolutionssupport@gmail.com">atomisolutionssupport@gmail.com</a></p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card form-card" id="contact">
+          <form id="demo-form" novalidate>
+            <div class="form-grid">
+              <label class="field">
+                <span>Full name</span>
+                <input type="text" name="name" autocomplete="name" required placeholder="Your name">
+              </label>
+              <label class="field">
+                <span>Business name</span>
+                <input type="text" name="business" autocomplete="organization" required placeholder="Your business">
+              </label>
+              <label class="field">
+                <span>Business type</span>
+                <select name="business_type" required>
+                  <option value="">Select a trade</option>
+                  <option>Retail</option>
+                  <option>Restaurant</option>
+                  <option>Pharmacy</option>
+                  <option>Mechanic</option>
+                  <option>Clothing</option>
+                  <option>Laundry</option>
+                  <option>Butchery</option>
+                  <option>Services</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Country</span>
+                <select name="country" required>
+                  <option value="">Select a country</option>
+                  <option value="Kenya" selected>Kenya</option>
+                  <option value="Nigeria">Nigeria</option>
+                  <option value="South Africa">South Africa</option>
+                  <option value="Tanzania">Tanzania</option>
+                  <option value="Uganda">Uganda</option>
+                  <option value="Germany">Germany</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Phone number</span>
+                <input type="tel" name="phone" autocomplete="tel" placeholder="+254...">
+              </label>
+              <label class="field">
+                <span>Email address</span>
+                <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
+              </label>
+              <label class="field field-full">
+                <span>Preferred contact</span>
+                <select name="preferred_contact">
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Call">Call</option>
+                  <option value="Email">Email</option>
+                </select>
+              </label>
+              <label class="field hp-field" aria-hidden="true" tabindex="-1">
+                <span>Leave this empty</span>
+                <input type="text" name="company_website" autocomplete="off" tabindex="-1">
+              </label>
+            </div>
+            <p class="form-consent">By submitting, you agree that Atomi may contact you about this enquiry. See our <a class="text-link" href="privacy.html" data-draft="Privacy Policy draft — coming soon">Privacy Policy</a> and <a class="text-link" href="terms.html" data-draft="Terms draft — coming soon">Terms</a>.</p>
+            <p class="form-error" id="form-error" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Send enquiry</button>
+              <p class="form-note">We’ll reply by your preferred contact method.</p>
+            </div>
+          </form>
+          <div class="form-success" id="form-success" hidden tabindex="-1">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h3>Enquiry ready</h3>
+            <p id="form-success-text">Your message is ready to send. If WhatsApp or email didn't open automatically, use the contact options on the left.</p>
+            <button class="btn btn-secondary" type="button" id="form-reset">Send another enquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Atomi home">
+          <img src="assets/logo.svg" alt="" class="brand-mark" width="32" height="32">
+          <span class="brand-name">atomi</span>
+        </a>
+        <p class="footer-tagline">The offline-first POS for businesses that keep moving.</p>
+        <p class="footer-small">Built in Kenya. Now in pilot.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#benefits">Why Atomi</a>
+        <a href="#trades">Trades</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#demo">Book a demo</a>
+        <a href="mailto:atomisolutionssupport@gmail.com">atomisolutionssupport@gmail.com</a>
+        <a href="#contact" data-wa-context="General enquiry">WhatsApp us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html" data-draft="Privacy Policy draft — coming soon">Privacy Policy</a>
+        <a href="terms.html" data-draft="Terms draft — coming soon">Terms of Service</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Atomi. All rights reserved.</span>
+      <span>Kenya prices are VAT-inclusive.</span>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261210" defer></script>
+</body>
+</html>

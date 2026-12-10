@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant POS in Kenya | Atomi POS</title>
+  <meta name="description" content="Tables, orders and kitchen — in sync. Handle table service, send orders to the kitchen, and take payments without juggling paper. Atomi keeps cash and card sales moving when the internet drops; M-Pesa confirms when you're back online.">
+  <meta name="theme-color" content="#0f8f7a">
+  <meta property="og:title" content="Restaurant POS in Kenya | Atomi">
+  <meta property="og:description" content="Handle table service, send orders to the kitchen, and take payments without juggling paper. Atomi keeps cash and card sales moving when the internet drops; M-Pesa confirms when you're back online.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261210">
+  <script>
+    (function(){try{var t=localStorage.getItem('atomi-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="whatsapp-fab" id="whatsapp-fab" data-whatsapp-number="254735053574" href="../index.html#demo" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.14-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52ZM12.02 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.64.95.97-3.55-.24-.37a9.86 9.86 0 0 1-1.51-5.24c0-5.46 4.45-9.9 9.92-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.9-9.99 9.9Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+  </a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="Atomi home">
+        <img src="../assets/logo.svg" alt="" class="brand-mark" width="36" height="36">
+        <span class="brand-name">atomi</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html#benefits">Why Atomi</a>
+        <a href="../index.html#trades">Trades</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="../index.html#demo" data-wa-context="Restaurant enquiry">WhatsApp us</a>
+        <a class="btn btn-primary btn-sm" href="../index.html#demo">Book a demo</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap mobile-menu-inner">
+        <a href="../index.html#benefits">Why Atomi</a>
+        <a href="../index.html#trades">Trades</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a href="../index.html#demo" class="mobile-menu-cta">Book a demo</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Atomi for restaurant</p>
+          <h1>Tables, orders and kitchen — in sync.</h1>
+          <p class="lede">Handle table service, send orders to the kitchen, and take payments without juggling paper. Atomi keeps cash and card sales moving when the internet drops; M-Pesa confirms when you're back online.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="../index.html#demo">Book a demo</a>
+            <a class="btn btn-secondary" href="../index.html#demo" data-wa-context="Restaurant enquiry">WhatsApp us</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="device-card" style="max-width:520px;">
+            <figure class="screenshot-card">
+              <img src="../assets/trades/restaurant.jpg" alt="A restaurant table service setting" loading="lazy" decoding="async">
+              <figcaption>Best for restaurants, cafes and food counters.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="wrap split-grid">
+        <div>
+          <p class="eyebrow">Built for restaurant</p>
+          <h2>What you get with Atomi.</h2>
+          <ul class="check-list">
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Table service and order management</span></li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Kitchen display for clear tickets</span></li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Cash, card, M-Pesa and split tenders</span></li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>KRA eTIMS receipts on every completed sale (Kenya)</span></li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Staff roles for waiters, supervisors and managers</span></li>
+          </ul>
+          <p class="inline-note"><strong>Offline note:</strong> cash and card sales work without internet. M-Pesa needs a connection because the sale only completes once Safaricom confirms it.</p>
+        </div>
+        <div class="card benefit-card" style="padding:32px;">
+          <p class="eyebrow">Also included</p>
+          <h3>Every Atomi account comes with</h3>
+          <ul class="check-list" style="margin-top:16px;">
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Unlimited branches, tills and staff</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>X and Z shift reports</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Role-based staff access and audit trail</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.2 6.4 11.5 13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Printable 80mm PDF receipts</span></li>
+          </ul>
+          <div style="margin-top:24px;">
+            <a class="btn btn-primary" href="../index.html#demo">Book a demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Atomi home">
+          <img src="../assets/logo.svg" alt="" class="brand-mark" width="32" height="32">
+          <span class="brand-name">atomi</span>
+        </a>
+        <p class="footer-tagline">The offline-first POS for businesses that keep moving.</p>
+        <p class="footer-small">Built in Kenya. Now in pilot.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#benefits">Why Atomi</a>
+        <a href="../index.html#trades">Trades</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="../index.html#demo">Book a demo</a>
+        <a href="mailto:atomisolutionssupport@gmail.com">atomisolutionssupport@gmail.com</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="../privacy.html" data-draft="Privacy Policy draft — coming soon">Privacy Policy</a>
+        <a href="../terms.html" data-draft="Terms draft — coming soon">Terms of Service</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Atomi. All rights reserved.</span>
+      <span>Kenya prices are VAT-inclusive.</span>
+    </div>
+  </footer>
+  <script src="../script.js?v=20261210" defer></script>
+</body>
+</html>
